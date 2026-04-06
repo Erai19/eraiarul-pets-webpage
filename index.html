@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lucy Pets – DC Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; margin: 0; }
+
+    /* ── Wave ── */
+    .wave-bottom { position: absolute; bottom: -2px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+    .wave-bottom svg { display: block; width: 100%; }
+
+    /* ══ ABOUT IMAGE circle ══ */
+    .about-image-section { position: relative; width: 380px; height: 380px; flex-shrink: 0; }
+    /* .about-image-section .orange-circle {
+      width: 340px; height: 340px; border-radius: 50%;
+      background-color: #f97316; position: absolute; bottom: 0; left: 20px; overflow: hidden;
+    } */
+    .about-image-section .orange-circle::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg opacity='0.25' fill='%23fff'%3E%3Cellipse cx='28' cy='13' rx='6' ry='8'/%3E%3Cellipse cx='42' cy='8' rx='5' ry='7'/%3E%3Cellipse cx='55' cy='13' rx='5' ry='7'/%3E%3Cellipse cx='17' cy='25' rx='5' ry='7'/%3E%3Cpath d='M20 32 Q26 50 40 52 Q54 50 60 32 Q52 22 40 25 Q28 22 20 32Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px; background-repeat: repeat;
+    }
+    .about-image-section .dog-img {
+      position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 400px; object-fit: contain; object-position: bottom center;
+      z-index: 20; filter: drop-shadow(2px 4px 12px rgba(0,0,0,0.12));
+    }
+
+    /* ══ BUTTONS ══ */
+    .btn-filled {
+      display: inline-block; background-color: #f97316; color: #fff;
+      font-size: 13px; font-weight: 600; padding: 10px 22px; border-radius: 25px 0px;
+      border: 2px solid #f97316; cursor: pointer; text-decoration: none; transition: background 0.2s;
+    }
+    .btn-filled:hover { background-color: #e06610; border-color: #e06610; }
+    .btn-outlined {
+      display: inline-block; background-color: #fff; color: #f97316;
+      font-size: 13px; font-weight: 600; padding: 10px 22px; border-radius: 25px 0px;
+      border: 2px solid #f97316; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s;
+    }
+    .btn-outlined:hover { background-color: #f97316; color: #fff; }
+    .btn-hero-outline {
+      display: inline-block; background-color: transparent; color: #fff;
+      font-size: 13px; font-weight: 600; padding: 10px 22px; border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.85); cursor: pointer; text-decoration: none; transition: background 0.2s;
+    }
+    .btn-hero-outline:hover { background-color: rgba(255,255,255,0.12); }
+
+    /* ══ WHY image rounded top ══ */
+    .why-dog-img {
+      width: 420px; height: 380px; object-fit: cover;
+      border-radius: 40% 40% 50% 50% / 40% 40% 50% 50%;
+      flex-shrink: 0;
+    }
+
+    .dog-shape {
+      clip-path: path('M20 50 C70 15 150 0 230 15 C310 30 370 90 390 160 C410 230 395 305 345 355 C295 405 230 420 155 410 C90 400 45 360 25 300 C5 240 10 175 20 50 Z');
+      -webkit-clip-path: path('M20 50 C70 15 150 0 230 15 C310 30 370 90 390 160 C410 230 395 305 345 355 C295 405 230 420 155 410 C90 400 45 360 25 300 C5 240 10 175 20 50 Z');
+      overflow: hidden;
+    }
+
+    /* ══ GALLERY GRID ══ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr 1fr 160px;
+      gap: 12px;
+    }
+    .g1 { grid-column: 1; grid-row: 1; height: 180px; }
+    .g2 { grid-column: 2; grid-row: 1; height: 180px; }
+    .g3 { grid-column: 3; grid-row: 1; height: 180px; }
+    .g4 { grid-column: 4; grid-row: 1/3; height: 372px; }
+    .g5 { grid-column: 1/3; grid-row: 2; height: 180px; }
+    .g6 { grid-column: 3; grid-row: 2; height: 180px; }
+    .g7 { grid-column: 1; grid-row: 3; height: 160px; }
+    .g8 { grid-column: 2; grid-row: 3; height: 160px; }
+    .g9 { grid-column: 3; grid-row: 3; height: 160px; }
+    .g10 { grid-column: 4; grid-row: 3; height: 160px; }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item .overlay {
+      position: absolute; inset: 0; background-color: rgba(249,115,22,0.75);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s; border-radius: 14px;
+    }
+    .gallery-item:hover .overlay, .gallery-item.active-overlay .overlay { opacity: 1; }
+    .eye-icon {
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center; color: #fff;
+    }
+
+    /* ══ TESTIMONIAL CARDS ══ */
+    .testi-card {
+      background: #4a6572;
+      border-radius: 16px;
+      padding: 24px 20px 28px;
+      position: relative;
+      color: white;
+      flex: 1;
+      min-width: 0;
+    }
+    .testi-card.active {
+      background: #0d4f4a;
+      transform: scale(1.04);
+      z-index: 2;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    .testi-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      object-fit: cover; border: 4px solid white;
+      display: block; margin: 0 auto 12px;
+      margin-top: -10px;
+    }
+    .testi-card.active .testi-avatar { width: 110px; height: 110px; }
+
+    /* ══ BLOG CARDS ══ */
+    .blog-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    .blog-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .blog-tag {
+      display: inline-block; background: #fff3e0; color: #f97316;
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 4px; margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8,.g9,.g10 { grid-column: auto; grid-row: auto; height: 150px; }
+      .why-dog-img { width: 100%; height: 260px; }
+      .about-image-section { width: 280px; height: 280px; }
+      .about-image-section .orange-circle { width: 240px; height: 240px; }
+      .about-image-section .dog-img { width: 290px; height: 290px; }
+    }
+  </style>
+</head>
+<body class="bg-white overflow-x-hidden">
+
+  <!-- ════════ NAVBAR ════════ -->
+  <nav class="bg-[#0d4f4a] px-6 md:px-16 py-3 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-2">
+      <span class="text-orange-400 text-lg w-10 h-10"><img src="./assests/logo1.png" alt=""></span>
+      <span class="text-white font-semibold text-sm tracking-wide">Lucy Pets</span>
+    </div>
+    <ul class="hidden md:flex items-center gap-10 text-xs font-medium">
+      <li><a href="#" class="text-orange-400 font-semibold">Home</a></li>
+      <li><a href="#" class="text-white hover:text-orange-400 transition">About</a></li>
+      <li><a href="#" class="text-white hover:text-orange-400 transition">Contact</a></li>
+      <li><a href="#" class="text-white hover:text-orange-400 transition">Blogs</a></li>
+      <li><a href="#" class="text-white hover:text-orange-400 transition">Pages</a></li>
+      <li><a href="#" class="text-white hover:text-orange-400 transition">Shop</a></li>
+    </ul>
+    <a href="#" class="btn-filled" style="font-size:12px;padding:8px 18px;">Shop Now</a>
+  </nav>
+
+  <!-- ════════ HERO ════════ -->
+  <section class="relative min-h-[600px] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="./assests/home_page.png" alt="Hero dog" class="w-full h-full object-cover object-center"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent"></div>
+    </div>
+    <div class="relative z-10 px-8 md:px-20 py-20 max-w-lg">
+      <p class="text-orange-400 text-[11px] font-semibold mb-3 flex items-center gap-1">🐾 Welcome to <span class="font-bold ml-1">DC Care</span></p>
+      <h1 class="text-white text-3xl md:text-[2.1rem] font-bold leading-tight mb-6">
+        Taking Care of<br/><span class="text-orange-400">your pets</span> as if they were<br/>our own
+      </h1>
+      <div class="flex gap-3 flex-wrap">
+        <a href="#" class="btn-filled">Our Service</a>
+        <a href="#" class="btn-hero-outline">About Us</a>
+      </div>
+    </div>
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,50 C300,110 900,-10 1440,50 L1440,90 L0,90 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ════════ ABOUT ════════ -->
+  <section class="bg-white py-16 px-6 md:px-20 overflow-hidden">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-4 md:gap-10">
+      <div class="about-image-section">
+        <div class="orange-circle"></div>
+        <img class="dog-img" src="./assests/dog1.png" alt="Puppy"/>
+      </div>
+      <div class="flex-1">
+        <p class="text-orange-500 text-[12px] font-semibold mb-3 flex items-center gap-1">🐾 About <span class="font-bold ml-1">DC Care</span></p>
+        <h2 class="text-gray-900 text-[1.9rem] font-bold leading-snug mb-4">
+          For your pet's natural<br/><span class="text-orange-500">life</span> &amp; <span class="text-orange-500">care</span>
+        </h2>
+        <p class="text-gray-500 text-sm leading-relaxed mb-7">
+          Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus in mollis nunc sed id. Integer enim neque volutpat ac tincidunt vitae semper quis lectus.
+        </p>
+        <div class="flex gap-4 flex-wrap">
+          <a href="#" class="btn-filled">Our Service</a>
+          <a href="#" class="btn-outlined">About Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SERVICES ════════ -->
+  <section class="bg-[#f3f4f6] py-16 px-6 md:px-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-orange-500 text-[11px] font-semibold mb-1 flex items-center justify-center gap-1">🐾 Our Service</p>
+        <h2 class="text-gray-900 text-2xl md:text-3xl font-bold mb-3">What We <span class="text-orange-500">Offer</span></h2>
+        <p class="text-gray-400 text-sm max-w-md mx-auto leading-relaxed">Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus in mollis nunc sed id.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+
+        <!-- Card 1 -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col items-start transition-all duration-300 group hover:bg-orange-500 hover:border-orange-500">
+          <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/30"><span class="text-orange-500 text-xl group-hover:text-white">🐕</span></div>
+          <h3 class="text-gray-900 font-semibold text-sm mb-2 group-hover:text-white">For your pet's natural</h3>
+          <p class="text-gray-400 text-xs leading-relaxed group-hover:text-white/80">Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col items-start transition-all duration-300 group hover:bg-orange-500 hover:border-orange-500">
+          <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/30"><span class="text-orange-500 text-xl group-hover:text-white">🏠</span></div>
+          <h3 class="text-gray-900 font-semibold text-sm mb-2 group-hover:text-white">For your pet's natural</h3>
+          <p class="text-gray-400 text-xs leading-relaxed group-hover:text-white/80">Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col items-start transition-all duration-300 group hover:bg-orange-500 hover:border-orange-500">
+          <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/30"><span class="text-orange-500 text-xl group-hover:text-white">🎓</span></div>
+          <h3 class="text-gray-900 font-semibold text-sm mb-2 group-hover:text-white">For your pet's natural</h3>
+          <p class="text-gray-400 text-xs leading-relaxed group-hover:text-white/80">Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus.</p>
+        </div>
+
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+        <!-- Card 4 -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col items-start transition-all duration-300 group hover:bg-orange-500 hover:border-orange-500">
+          <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/30"><span class="text-orange-500 text-xl group-hover:text-white">🏥</span></div>
+          <h3 class="text-gray-900 font-semibold text-sm mb-2 group-hover:text-white">For your pet's natural</h3>
+          <p class="text-gray-400 text-xs leading-relaxed group-hover:text-white/80">Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col items-start transition-all duration-300 group hover:bg-orange-500 hover:border-orange-500">
+          <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/30"><span class="text-orange-500 text-xl group-hover:text-white">🐾</span></div>
+          <h3 class="text-gray-900 font-semibold text-sm mb-2 group-hover:text-white">For your pet's natural</h3>
+          <p class="text-gray-400 text-xs leading-relaxed group-hover:text-white/80">Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col items-start transition-all duration-300 group hover:bg-orange-500 hover:border-orange-500">
+          <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/30"><span class="text-orange-500 text-xl group-hover:text-white">🍖</span></div>
+          <h3 class="text-gray-900 font-semibold text-sm mb-2 group-hover:text-white">For your pet's natural</h3>
+          <p class="text-gray-400 text-xs leading-relaxed group-hover:text-white/80">Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ WHY DC CARE ════════ -->
+  <section class="bg-white py-16 px-6 md:px-20">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+      <div class="flex-1">
+        <p class="text-orange-500 text-[12px] font-semibold mb-3 flex items-center gap-1">🐾 Why <span class="text-orange-500 font-bold ml-1">DC Care</span></p>
+        <h2 class="text-gray-900 text-[1.9rem] font-extrabold leading-tight mb-5">
+          The pets lives for the day,<br/>the hour, even the<br/>movement.
+        </h2>
+        <p class="text-gray-500 text-sm leading-relaxed mb-8 max-w-sm">
+          Risus sed vulputate odio ut enim. Cursus in hac habitasse platea dictumst. Tortor dignissim convallis aenean et tortor. Etiam sit amet nisl purus in mollis nunc sed id. Integer enim neque volutpat ac tincidunt vitae semper quis lectus.
+        </p>
+        <div class="flex gap-4 flex-wrap">
+          <a href="#" class="btn-filled">Our Service</a>
+          <a href="#" class="btn-outlined">Schedule Service</a>
+        </div>
+      </div>
+      <div class="flex-shrink-0 overflow-hidden w-[320px] h-[320px] md:w-[460px] md:h-[460px] shadow-2xl dog-shape">
+        <img src="./assests/dog2.png" alt="Golden Retriever" class="w-full h-full object-cover object-center" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ GALLERY ════════ -->
+  <section class="bg-white py-10 px-6 md:px-20 pb-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-orange-500 text-lg mb-1">🐾</p>
+        <p class="text-gray-900 text-sm font-semibold mb-1">Our <span class="text-orange-500">Gallery</span></p>
+        <h2 class="text-gray-900 text-2xl md:text-3xl font-extrabold">Image <span class="text-orange-500">Tour</span></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item g1"><img src="./assests/1.png" alt="puppy"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g2 active-overlay"><img src="./assests/2.png" alt="dog field"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g3"><img src="./assests/3.png" alt="dog sitting"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g4"><img src="./assests/4.png" alt="spaniel garden"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g5"><img src="./assests/5.png" alt="golden puppy"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g6"><img src="./assests/6.png" alt="beagle playing"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g7"><img src="./assests/7.png" alt="puppy lying"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g8"><img src="./assests/8.png" alt="spaniel flowers"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g9"><img src="./assests/9.png" alt="golden face"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+        <div class="gallery-item g10"><img src="./assests/10.png" alt="dogs running"/><div class="overlay"><div class="eye-icon"><svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div></div>
+      </div>
+    </div>
+  </section>
+
+ <!-- ════════ TESTIMONIALS ════════ -->
+  <section class="bg-[#f0f0f0] py-16 px-6 md:px-20">
+    <div class="max-w-5xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <p class="text-orange-500 text-lg mb-1">🐾</p>
+        <p class="text-gray-900 text-sm font-semibold mb-1">Testimonial</p>
+        <h2 class="text-gray-900 text-2xl md:text-3xl font-extrabold">Customers <span class="text-orange-500">Words</span></h2>
+      </div>
+
+      <!-- Cards + arrows -->
+      <div class="relative flex items-center gap-4">
+        <!-- Left arrow -->
+        <button class="flex-shrink-0 w-10 h-10 rounded-full border-2 border-orange-400 text-orange-400 flex items-center justify-center hover:bg-orange-400 hover:text-white transition text-lg font-bold">&#8592;</button>
+
+        <!-- 3 Cards -->
+        <div class="flex gap-5 flex-1 items-stretch">
+
+          <!-- Card 1 -->
+          <div class="testi-card flex-1">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-orange-400 text-xs">🐾</span>
+              <span class="text-white text-xs font-semibold">Testimonial</span>
+            </div>
+            <div class="flex gap-1 mb-4">
+              <span class="text-yellow-400 text-sm">★★★★</span><span class="text-gray-400 text-sm">★</span>
+            </div>
+            <img src="./assests/cl.png" alt="Brooklyn Simmons" class="testi-avatar"/>
+            <h4 class="text-white font-bold text-base text-center mt-3 mb-1">Brooklyn Simmons</h4>
+            <p class="text-orange-400 text-xs text-center mb-4">Lead Marketing Administrator</p>
+            <p class="text-gray-300 text-xs leading-relaxed text-center">Donec et odio pellentesque diam volutpat commodo sed egestas. Rhoncus urna neque viverra justo nec ultrices varius morbi enim nunc faucibus malesuada fames ac turpis egestas maecenas.</p>
+          </div>
+
+          <!-- Card 2 — ACTIVE (darker, bigger) -->
+          <div class="testi-card active flex-1">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-orange-400 text-xs">🐾</span>
+              <span class="text-white text-xs font-semibold">Testimonial</span>
+            </div>
+            <div class="flex gap-1 mb-4">
+              <span class="text-yellow-400 text-sm">★★★★</span><span class="text-gray-400 text-sm">★</span>
+            </div>
+            <img src="./assests/c1.png" alt="Freddie Deckow" class="testi-avatar"/>
+            <h4 class="text-white font-bold text-base text-center mt-3 mb-1">Freddie Deckow</h4>
+            <p class="text-orange-400 text-xs text-center mb-4">Lead Marketing Administrator</p>
+            <p class="text-gray-300 text-xs leading-relaxed text-center">Donec et odio pellentesque diam volutpat commodo sed egestas. Rhoncus urna neque viverra justo nec ultrices varius morbi enim nunc faucibus malesuada fames ac turpis egestas maecenas.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="testi-card flex-1">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-orange-400 text-xs">🐾</span>
+              <span class="text-white text-xs font-semibold">Testimonial</span>
+            </div>
+            <div class="flex gap-1 mb-4">
+              <span class="text-yellow-400 text-sm">★★★★</span><span class="text-gray-400 text-sm">★</span>
+            </div>
+            <img src="./assests/cr.png" alt="Annette Black" class="testi-avatar"/>
+            <h4 class="text-white font-bold text-base text-center mt-3 mb-1">Annette Black</h4>
+            <p class="text-orange-400 text-xs text-center mb-4">Lead Marketing Administrator</p>
+            <p class="text-gray-300 text-xs leading-relaxed text-center">Donec et odio pellentesque diam volutpat commodo sed egestas. Rhoncus urna neque viverra justo nec ultrices varius morbi enim nunc faucibus malesuada fames ac turpis egestas maecenas.</p>
+          </div>
+
+        </div>
+
+        <!-- Right arrow -->
+        <button class="flex-shrink-0 w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 transition text-lg font-bold shadow-md">&#8594;</button>
+      </div>
+
+      <!-- Dots -->
+      <div class="flex justify-center gap-2 mt-8">
+        <span class="w-6 h-2 rounded-full bg-gray-300"></span>
+        <span class="w-6 h-2 rounded-full bg-orange-500"></span>
+        <span class="w-6 h-2 rounded-full bg-gray-300"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ BLOGS ════════ -->
+  <section class="bg-white py-16 px-6 md:px-20">
+    <div class="max-w-5xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <p class="text-orange-500 text-lg mb-1">🐾</p>
+        <p class="text-gray-900 text-sm font-semibold mb-1">Blogs</p>
+        <h2 class="text-gray-900 text-2xl md:text-3xl font-extrabold">Our <span class="text-orange-500">Blogs</span></h2>
+      </div>
+
+      <!-- Blog Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+        <!-- Blog 1 -->
+        <div class="blog-card">
+          <img src="./assests/b1.png" alt="blog1"/>
+          <div class="p-4">
+            <span class="blog-tag">Breeding</span>
+            <h3 class="text-gray-900 font-bold text-sm mb-2 leading-snug">Top 10 dog breeds that live the longest</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-4">Diam phasellus vestibulum lorem sed risus ultricies tristique nulla aliquet. Fermentum leo vel orci porta non pulvinar neque. Dictumst quisque sagittis purus sit amet volutpat consequat mauris.</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                  <img src="./assests/bs1.jpg" alt="author" class="w-8 h-8 rounded-full object-cover flex-shrink-0" style="min-width:2rem;max-width:2rem;min-height:2rem;max-height:2rem;"/>
+                <span class="text-gray-700 text-xs font-semibold">Tracey Wilson</span>
+              </div>
+              <span class="text-gray-400 text-xs">August 20, 2022</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog 2 -->
+        <div class="blog-card">
+          <img src="./assests/b2.png" alt="blog2"/>
+          <div class="p-4">
+            <span class="blog-tag">Breeding</span>
+            <h3 class="text-gray-900 font-bold text-sm mb-2 leading-snug">Top 10 dog breeds that live the longest</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-4">Diam phasellus vestibulum lorem sed risus ultricies tristique nulla aliquet. Fermentum leo vel orci porta non pulvinar neque. Dictumst quisque sagittis purus sit amet volutpat consequat mauris.</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img src="./assests/bs2.jpg" alt="author" class="w-8 h-8 rounded-full object-cover flex-shrink-0" style="min-width:2rem;max-width:2rem;min-height:2rem;max-height:2rem;"/>
+                <span class="text-gray-700 text-xs font-semibold">Tracey Wilson</span>
+              </div>
+              <span class="text-gray-400 text-xs">August 20, 2022</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog 3 -->
+        <div class="blog-card">
+          <img src="./assests/b3.png" alt="blog3"/>
+          <div class="p-4">
+            <span class="blog-tag">Breeding</span>
+            <h3 class="text-gray-900 font-bold text-sm mb-2 leading-snug">Top 10 dog breeds that live the longest</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-4">Diam phasellus vestibulum lorem sed risus ultricies tristique nulla aliquet. Fermentum leo vel orci porta non pulvinar neque. Dictumst quisque sagittis purus sit amet volutpat consequat mauris.</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img src="./assests/bs3.jpg" alt="author" class="w-8 h-8 rounded-full object-cover flex-shrink-0" style="min-width:2rem;max-width:2rem;min-height:2rem;max-height:2rem;"/>
+                <span class="text-gray-700 text-xs font-semibold">Tracey Wilson</span>
+              </div>
+              <span class="text-gray-400 text-xs">August 20, 2022</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- View More Button -->
+      <div class="flex justify-center">
+        <a href="#" class="btn-filled px-10">View More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer class="bg-[#0d2e2e] text-white pt-14 pb-8 px-6 md:px-20">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+
+      <!-- About -->
+      <div>
+        <h4 class="font-bold text-sm mb-3">About</h4>
+        <p class="text-gray-400 text-xs leading-relaxed mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+        <p class="text-gray-400 text-xs mb-1"><span class="text-white font-semibold">Email :</span> info@sitetemplate.net</p>
+        <p class="text-gray-400 text-xs"><span class="text-white font-semibold">Phone :</span> 880 123 456 789</p>
+      </div>
+
+      <!-- Quick Link -->
+      <div>
+        <h4 class="font-bold text-sm mb-3">Quick Link</h4>
+        <ul class="space-y-2 text-xs text-gray-400">
+          <li><a href="#" class="hover:text-orange-400 transition">Home</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">About</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Blog</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Archived</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Author</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Category -->
+      <div>
+        <h4 class="font-bold text-sm mb-3">Category</h4>
+        <ul class="space-y-2 text-xs text-gray-400">
+          <li><a href="#" class="hover:text-orange-400 transition">Lifestyle</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Technology</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Travel</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Business</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Economy</a></li>
+          <li><a href="#" class="hover:text-orange-400 transition">Sports</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <div class="bg-[#1a3e3e] rounded-xl p-5">
+          <h4 class="font-bold text-sm mb-1">Weekly Newsletter</h4>
+          <p class="text-gray-400 text-xs mb-4">Get blog articles and offers via email</p>
+          <div class="relative mb-3">
+            <input
+              type="email"
+              placeholder="Your Email"
+              class="w-full bg-[#0d2e2e] border border-gray-600 text-white text-xs rounded-lg px-4 py-3 pr-10 outline-none focus:border-orange-400 placeholder-gray-500"
+            />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">✉</span>
+          </div>
+          <button class="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2">
+            <span>+</span> Subscribe
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-[#164343] pt-6">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div class="flex items-center gap-3 text-white">
+          <img src="./assests/logo1.png" alt="Lucy Pets" class="h-6 w-auto" />
+          <span class="font-semibold">Lucy Pets</span>
+        </div>
+        <p class="text-center md:text-left text-gray-400">
+          © 2023 Copyrights, All rights reserved. Design by <span class="text-white font-semibold">Lucy Pets</span>
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
+          <a href="#" class="hover:text-white transition">Terms of Use</a>
+          <a href="#" class="hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // ── Hamburger toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      bar1.style.transform = isOpen ? 'rotate(45deg) translate(4px, 4px)' : '';
+      bar2.style.opacity = isOpen ? '0' : '1';
+      bar3.style.transform = isOpen ? 'rotate(-45deg) translate(4px, -4px)' : '';
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        bar1.style.transform = '';
+        bar2.style.opacity = '1';
+        bar3.style.transform = '';
+      });
+    });
+
+    // ── Testimonial slider (desktop arrows scroll the container)
+    const slider = document.querySelector('.testi-slider');
+    document.querySelectorAll('.testi-arrows').forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        const dir = i === 0 ? -1 : 1;
+        slider.scrollBy({ left: dir * 280, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
